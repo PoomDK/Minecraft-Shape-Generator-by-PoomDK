@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft Perfect Shape Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Controls Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <header class="brand-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <polygon points="16,2 29,9.5 16,17 3,9.5" fill="#34d399" />
+            <polygon points="3,9.5 16,17 16,30 3,22.5" fill="#059669" />
+            <polygon points="29,9.5 16,17 16,30 29,22.5" fill="#047857" />
+            <polyline points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5 16,2" stroke="#6ee7b7" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Minecraft Shape Gen</h1>
+          <span class="brand-subtitle">Perfect Voxel Blueprints &middot; Up to 256</span>
+        </div>
+      </header>
+
+      <div class="sidebar-scroll">
+        <!-- Shape Selector -->
+        <section class="control-section">
+          <div class="section-header">
+            <h2>Shape</h2>
+            <span class="badge" id="shape-dim-badge">3D</span>
+          </div>
+
+          <div class="shape-group-label">2D Flat Curves</div>
+          <div class="shape-grid shape-grid-2">
+            <button class="shape-btn" data-shape="circle" title="2D Circle">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="8" />
+              </svg>
+              <span>Circle</span>
+            </button>
+            <button class="shape-btn" data-shape="oval" title="2D Oval / Ellipse">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="12" rx="9" ry="6" />
+              </svg>
+              <span>Oval</span>
+            </button>
+          </div>
+
+          <div class="shape-group-label">Polygons &amp; Custom <small>(2D / 3D Extrude)</small></div>
+          <div class="shape-grid shape-grid-3">
+            <button class="shape-btn" data-shape="triangle" title="Equilateral or Isosceles Triangle">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+                <polygon points="12,4 20,19 4,19" />
+              </svg>
+              <span>Triangle</span>
+            </button>
+            <button class="shape-btn" data-shape="rectangle" title="Square / Rectangle with optional rounded or chamfered corners">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="4.5" y="4.5" width="15" height="15" rx="2.5" />
+              </svg>
+              <span>Square</span>
+            </button>
+            <button class="shape-btn" data-shape="pentagon" title="Regular 5-Sided Pentagon">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+                <polygon points="12,3.5 20.1,9.4 17,19 7,19 3.9,9.4" />
+              </svg>
+              <span>Pentagon</span>
+            </button>
+            <button class="shape-btn" data-shape="hexagon" title="Regular 6-Sided Hexagon">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+                <polygon points="12,3.5 19.4,7.75 19.4,16.25 12,20.5 4.6,16.25 4.6,7.75" />
+              </svg>
+              <span>Hexagon</span>
+            </button>
+            <button class="shape-btn" data-shape="octagon" title="Regular 8-Sided Octagon">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+                <polygon points="8.5,3.5 15.5,3.5 20.5,8.5 20.5,15.5 15.5,20.5 8.5,20.5 3.5,15.5 3.5,8.5" />
+              </svg>
+              <span>Octagon</span>
+            </button>
+            <button class="shape-btn" data-shape="star" title="Customizable 3–8 Pointed Star">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <polygon points="12,3 14.7,8.7 21,9.5 16.4,13.9 17.6,20.2 12,17.2 6.4,20.2 7.6,13.9 3,9.5 9.3,8.7" />
+              </svg>
+              <span>Star</span>
+            </button>
+            <button class="shape-btn" data-shape="heart" title="Symmetrical Voxel Heart">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+                <path d="M12 20s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.3 12 20 12 20z" />
+              </svg>
+              <span>Heart</span>
+            </button>
+          </div>
+
+          <div class="shape-group-label">3D Voxel Solids</div>
+          <div class="shape-grid shape-grid-3">
+            <button class="shape-btn active" data-shape="sphere" title="3D Sphere / Ellipsoid">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="8.5" />
+                <ellipse cx="12" cy="12" rx="8.5" ry="3.2" />
+              </svg>
+              <span>Sphere</span>
+            </button>
+            <button class="shape-btn" data-shape="dome" title="3D Hemisphere Dome">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 16a8 8 0 0 1 16 0" />
+                <ellipse cx="12" cy="16" rx="8" ry="2.6" />
+              </svg>
+              <span>Dome</span>
+            </button>
+            <button class="shape-btn" data-shape="polydome" title="3D Polygonal Dome (Tri/Sq/Pent/Hex/Oct, Spherical or Gothic Arch)">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <path d="M4 15.5C4 9.5 8 5 12 4c4 1 8 5.5 8 11.5" />
+                <path d="M12 4v14.5" stroke-opacity="0.55" />
+                <polygon points="4,15.5 7.5,18.5 16.5,18.5 20,15.5" />
+              </svg>
+              <span>Poly Dome</span>
+            </button>
+            <button class="shape-btn" data-shape="pyramid" title="3D Pyramid (Standard, Step Pyramid, or Truncated Frustum)">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <polygon points="12,3.5 20,16.5 12,19.5 4,16.5" />
+                <line x1="12" y1="3.5" x2="12" y2="19.5" />
+              </svg>
+              <span>Pyramid</span>
+            </button>
+            <button class="shape-btn" data-shape="torus" title="3D Torus / Ring">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+                <ellipse cx="12" cy="12" rx="9" ry="5.5" />
+                <ellipse cx="12" cy="12" rx="3.8" ry="1.8" />
+              </svg>
+              <span>Torus</span>
+            </button>
+            <button class="shape-btn" data-shape="cylinder" title="3D Cylinder">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+                <ellipse cx="12" cy="6" rx="7" ry="2.5" />
+                <path d="M5 6v12c0 1.38 3.13 2.5 7 2.5s7-1.12 7-2.5V6" />
+              </svg>
+              <span>Cylinder</span>
+            </button>
+            <button class="shape-btn" data-shape="cone" title="3D Cone">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 4L4.5 17.5" />
+                <path d="M12 4L19.5 17.5" />
+                <ellipse cx="12" cy="17.5" rx="7.5" ry="2.5" />
+              </svg>
+              <span>Cone</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Dimensions -->
+        <section class="control-section">
+          <div class="section-header">
+            <h2>Dimensions</h2>
+            <button class="lock-btn active" id="lock-aspect-btn" title="Lock Aspect Ratio" aria-pressed="true">
+              <svg class="icon-locked" viewBox="0 0 20 20" width="14" height="14" fill="currentColor">
+                <path fill-rule="evenodd" d="M5 8V6a5 5 0 0110 0v2h1a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2v-6a2 2 0 012-2h1zm2-2a3 3 0 016 0v2H7V6z" clip-rule="evenodd" />
+              </svg>
+              <svg class="icon-unlocked" viewBox="0 0 20 20" width="14" height="14" fill="currentColor">
+                <path d="M10 2a5 5 0 00-5 5v1H4a2 2 0 00-2 2v6a2 2 0 002 2h12a2 2 0 002-2v-6a2 2 0 00-2-2H7V7a3 3 0 015.905-.75 1 1 0 001.937-.5A5.002 5.002 0 0010 2z" />
+              </svg>
+              <span>Lock Ratio</span>
+            </button>
+          </div>
+
+          <!-- Width -->
+          <div class="slider-control" id="ctrl-width">
+            <div class="slider-label-row">
+              <label for="input-width">Width <span class="axis-tag axis-x">X</span></label>
+              <input type="number" id="input-width" class="num-input" min="1" max="256" value="17" />
+            </div>
+            <input type="range" id="slider-width" class="range-input" min="1" max="256" value="17" />
+          </div>
+
+          <!-- Height -->
+          <div class="slider-control" id="ctrl-height">
+            <div class="slider-label-row">
+              <label for="input-height">Height <span class="axis-tag axis-y">Y</span></label>
+              <input type="number" id="input-height" class="num-input" min="1" max="256" value="17" />
+            </div>
+            <input type="range" id="slider-height" class="range-input" min="1" max="256" value="17" />
+          </div>
+
+          <!-- Depth -->
+          <div class="slider-control" id="ctrl-depth">
+            <div class="slider-label-row">
+              <label for="input-depth">Depth <span class="axis-tag axis-z">Z</span></label>
+              <input type="number" id="input-depth" class="num-input" min="1" max="256" value="17" />
+            </div>
+            <input type="range" id="slider-depth" class="range-input" min="1" max="256" value="17" />
+          </div>
+
+          <!-- Fill Mode -->
+          <div class="fill-mode-row">
+            <span class="field-label">Fill Mode</span>
+            <div class="segmented-control" role="group" aria-label="Fill Mode">
+              <button class="seg-btn active" id="btn-hollow" data-hollow="true">Hollow</button>
+              <button class="seg-btn" id="btn-filled" data-hollow="false">Filled</button>
+            </div>
+          </div>
+
+          <!-- Thickness -->
+          <div class="slider-control" id="ctrl-thickness">
+            <div class="slider-label-row">
+              <label for="input-thickness">Wall Thickness</label>
+              <input type="number" id="input-thickness" class="num-input" min="1" max="32" value="1" />
+            </div>
+            <input type="range" id="slider-thickness" class="range-input" min="1" max="32" value="1" />
+          </div>
+        </section>
+
+        <!-- Contextual Shape Options (Rotation, Triangle Mode, Corner Radius, Star Points/Sharpness) -->
+        <section class="control-section hidden" id="section-shape-options">
+          <div class="section-header">
+            <h2>Shape Options</h2>
+            <button class="mini-pill-btn" id="btn-reset-rotation" title="Reset rotation to 0°">0&deg;</button>
+          </div>
+
+          <!-- Rotation Angle (0° to 360°) -->
+          <div class="slider-control hidden" id="ctrl-rotation">
+            <div class="slider-label-row">
+              <label for="input-rotation">Rotation Angle</label>
+              <div class="input-with-unit">
+                <input type="number" id="input-rotation" class="num-input" min="0" max="360" value="0" />
+                <span class="unit-suffix">&deg;</span>
+              </div>
+            </div>
+            <input type="range" id="slider-rotation" class="range-input" min="0" max="360" step="1" value="0" />
+            <div class="quick-angles">
+              <button class="angle-chip" data-angle="0">0&deg;</button>
+              <button class="angle-chip" data-angle="15">15&deg;</button>
+              <button class="angle-chip" data-angle="22.5">22.5&deg;</button>
+              <button class="angle-chip" data-angle="30">30&deg;</button>
+              <button class="angle-chip" data-angle="45">45&deg;</button>
+              <button class="angle-chip" data-angle="90">90&deg;</button>
+            </div>
+          </div>
+
+          <!-- Triangle Mode -->
+          <div class="fill-mode-row hidden" id="ctrl-triangle-type">
+            <span class="field-label">Triangle Type</span>
+            <div class="segmented-control" role="group" aria-label="Triangle Type">
+              <button class="seg-btn active" id="btn-tri-equilateral" data-tri="equilateral">Equilateral</button>
+              <button class="seg-btn" id="btn-tri-isosceles" data-tri="isosceles">Isosceles</button>
+            </div>
+          </div>
+
+          <!-- Square / Rectangle Corner Radius & Style -->
+          <div class="slider-control hidden" id="ctrl-corner-radius">
+            <div class="slider-label-row">
+              <label for="input-corner-radius">Corner Radius</label>
+              <input type="number" id="input-corner-radius" class="num-input" min="0" max="64" value="0" />
+            </div>
+            <input type="range" id="slider-corner-radius" class="range-input" min="0" max="64" value="0" />
+          </div>
+
+          <div class="fill-mode-row hidden" id="ctrl-corner-style">
+            <span class="field-label">Corner Style</span>
+            <div class="segmented-control" role="group" aria-label="Corner Style">
+              <button class="seg-btn active" id="btn-corner-rounded" data-cstyle="rounded">Rounded</button>
+              <button class="seg-btn" id="btn-corner-chamfer" data-cstyle="chamfer">Chamfer</button>
+            </div>
+          </div>
+
+          <!-- Star Points (3..8) -->
+          <div class="slider-control hidden" id="ctrl-star-points">
+            <div class="slider-label-row">
+              <label for="input-star-points">Number of Points</label>
+              <input type="number" id="input-star-points" class="num-input" min="3" max="8" value="5" />
+            </div>
+            <div class="point-selector" id="star-point-pills" role="group" aria-label="Star Points">
+              <button class="point-pill" data-points="3">3</button>
+              <button class="point-pill" data-points="4">4</button>
+              <button class="point-pill active" data-points="5">5</button>
+              <button class="point-pill" data-points="6">6</button>
+              <button class="point-pill" data-points="7">7</button>
+              <button class="point-pill" data-points="8">8</button>
+            </div>
+          </div>
+
+          <!-- Star Inner-to-Outer Radius Ratio -->
+          <div class="slider-control hidden" id="ctrl-star-ratio">
+            <div class="slider-label-row">
+              <label for="input-star-ratio">Inner Radius Ratio</label>
+              <div class="input-with-unit">
+                <input type="number" id="input-star-ratio" class="num-input" min="15" max="80" value="42" />
+                <span class="unit-suffix">%</span>
+              </div>
+            </div>
+            <input type="range" id="slider-star-ratio" class="range-input" min="15" max="80" value="42" />
+          </div>
+
+          <!-- Base Footprint Selector (Polygon Dome & Pyramid) -->
+          <div class="slider-control hidden" id="ctrl-base-shape">
+            <div class="slider-label-row">
+              <label>Base Footprint</label>
+              <span class="mono option-hint" id="base-shape-label">Octagon</span>
+            </div>
+            <div class="base-selector" id="base-shape-pills" role="group" aria-label="Base Footprint">
+              <button class="point-pill base-pill" data-base="triangle" title="Triangle (3-sided)">Tri</button>
+              <button class="point-pill base-pill" data-base="square" title="Square / Rectangle (4-sided)">Sq</button>
+              <button class="point-pill base-pill" data-base="pentagon" title="Pentagon (5-sided)">Pent</button>
+              <button class="point-pill base-pill" data-base="hexagon" title="Hexagon (6-sided)">Hex</button>
+              <button class="point-pill base-pill active" data-base="octagon" title="Octagon (8-sided)">Oct</button>
+            </div>
+          </div>
+
+          <!-- Polygon Dome Curve Profile -->
+          <div class="fill-mode-row hidden" id="ctrl-dome-profile">
+            <span class="field-label">Curve Profile</span>
+            <div class="segmented-control" role="group" aria-label="Curve Profile">
+              <button class="seg-btn active" id="btn-dome-spherical" data-profile="spherical">Spherical</button>
+              <button class="seg-btn" id="btn-dome-gothic" data-profile="gothic">Gothic</button>
+            </div>
+          </div>
+
+          <!-- Pyramid Style Variant -->
+          <div class="slider-control hidden" id="ctrl-pyramid-style">
+            <div class="slider-label-row">
+              <label>Pyramid Style</label>
+            </div>
+            <div class="segmented-control segmented-3" role="group" aria-label="Pyramid Style">
+              <button class="seg-btn active" id="btn-pyr-standard" data-pstyle="standard">Sloped</button>
+              <button class="seg-btn" id="btn-pyr-step" data-pstyle="step">Stepped</button>
+              <button class="seg-btn" id="btn-pyr-truncated" data-pstyle="truncated">Frustum</button>
+            </div>
+          </div>
+
+          <!-- Step Pyramid: Number of Steps / Tiers -->
+          <div class="slider-control hidden" id="ctrl-pyramid-steps">
+            <div class="slider-label-row">
+              <label for="input-pyramid-steps">Steps / Tiers</label>
+              <input type="number" id="input-pyramid-steps" class="num-input" min="3" max="16" value="5" />
+            </div>
+            <input type="range" id="slider-pyramid-steps" class="range-input" min="3" max="16" value="5" />
+          </div>
+
+          <!-- Truncated Pyramid: Top Platform Ratio -->
+          <div class="slider-control hidden" id="ctrl-top-ratio">
+            <div class="slider-label-row">
+              <label for="input-top-ratio">Top Platform Ratio</label>
+              <div class="input-with-unit">
+                <input type="number" id="input-top-ratio" class="num-input" min="10" max="80" value="35" />
+                <span class="unit-suffix">%</span>
+              </div>
+            </div>
+            <input type="range" id="slider-top-ratio" class="range-input" min="10" max="80" value="35" />
+          </div>
+        </section>
+
+        <!-- Visual Guides & Style -->
+        <section class="control-section">
+          <div class="section-header">
+            <h2>Visualizer</h2>
+          </div>
+
+          <label class="toggle-row" id="ghost-toggle-row">
+            <span>Ghost Layer <small>(Y &minus; 1)</small></span>
+            <input type="checkbox" id="toggle-ghost" checked />
+            <span class="toggle-switch"></span>
+          </label>
+
+          <label class="toggle-row">
+            <span>Center &amp; Symmetry Axes</span>
+            <input type="checkbox" id="toggle-axes" checked />
+            <span class="toggle-switch"></span>
+          </label>
+
+          <label class="toggle-row">
+            <span>Grid Coordinate Rulers</span>
+            <input type="checkbox" id="toggle-rulers" checked />
+            <span class="toggle-switch"></span>
+          </label>
+
+          <div class="palette-row">
+            <span class="field-label">Block Material</span>
+            <div class="swatch-group" id="material-swatches">
+              <button class="swatch active" data-material="emerald" title="Emerald Block" style="--swatch:#10b981"></button>
+              <button class="swatch" data-material="stone" title="Stone Bricks" style="--swatch:#94a3b8"></button>
+              <button class="swatch" data-material="prismarine" title="Prismarine" style="--swatch:#06b6d4"></button>
+              <button class="swatch" data-material="amethyst" title="Amethyst" style="--swatch:#a855f7"></button>
+              <button class="swatch" data-material="copper" title="Copper / Terracotta" style="--swatch:#f97316"></button>
+              <button class="swatch" data-material="gold" title="Gold Block" style="--swatch:#eab308"></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Export -->
+        <section class="control-section">
+          <div class="section-header">
+            <h2>Export Blueprint</h2>
+          </div>
+          <div class="export-actions">
+            <button class="btn btn-secondary" id="btn-export-layer" title="Download current layer as PNG">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor">
+                <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+              <span>Current Layer PNG</span>
+            </button>
+            <button class="btn btn-primary" id="btn-export-full" title="Download full multi-layer blueprint as PNG">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor">
+                <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" />
+              </svg>
+              <span>Full Blueprint PNG</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Live Statistics Header -->
+      <header class="stats-bar">
+        <div class="stat-card">
+          <span class="stat-label">Total Blocks</span>
+          <div class="stat-value mono" id="stat-total">0</div>
+          <span class="stat-sub mono" id="stat-dims">17 &times; 17 &times; 17</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Active Layer</span>
+          <div class="stat-value mono">
+            <span id="stat-layer-blocks">0</span>
+            <span class="stat-unit">blocks</span>
+          </div>
+          <span class="stat-sub mono" id="stat-layer-placed">0 placed on layer</span>
+        </div>
+
+        <div class="stat-card stat-card-wide">
+          <span class="stat-label">Stacks Calculator</span>
+          <div class="stat-value mono stat-stacks" id="stat-stacks">0 Blocks</div>
+          <span class="stat-sub mono" id="stat-stacks-detail">0&times;64 stacks</span>
+        </div>
+
+        <div class="stat-card stat-card-progress">
+          <div class="progress-top">
+            <span class="stat-label">Build Progress</span>
+            <span class="mono progress-pct" id="stat-progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="stat-progress-bar" style="width: 0%"></div>
+          </div>
+          <div class="progress-actions">
+            <button class="mini-link" id="btn-clear-layer" title="Unmark blocks on current layer">Clear Layer</button>
+            <span class="dot-sep">&middot;</span>
+            <button class="mini-link" id="btn-clear-all" title="Unmark all blocks across all layers">Reset All</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Interactive Canvas Area -->
+      <div class="canvas-stage" id="canvas-stage">
+        <canvas id="grid-canvas"></canvas>
+
+        <!-- Top-Left Viewport Controls -->
+        <div class="canvas-toolbar">
+          <div class="tool-group" role="group" aria-label="Interaction Mode">
+            <button class="tool-btn active" id="tool-mark" title="Click or drag to mark blocks as placed (M)">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span>Mark</span>
+            </button>
+            <button class="tool-btn" id="tool-pan" title="Drag to pan the grid (Space / Middle-Click)">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor">
+                <path d="M10 2l2.5 2.5h-1.75v4.75h4.75V7.5L18 10l-2.5 2.5v-1.75h-4.75v4.75h1.75L10 18l-2.5-2.5h1.75v-4.75H4.5v1.75L2 10l2.5-2.5v1.75h4.75V4.5H7.5L10 2z" />
+              </svg>
+              <span>Pan</span>
+            </button>
+          </div>
+
+          <div class="tool-group">
+            <button class="tool-btn icon-only" id="btn-zoom-out" title="Zoom Out (-)">&minus;</button>
+            <span class="zoom-readout mono" id="zoom-readout">100%</span>
+            <button class="tool-btn icon-only" id="btn-zoom-in" title="Zoom In (+)">+</button>
+            <button class="tool-btn" id="btn-reset-view" title="Reset Zoom &amp; Center (R)">Fit</button>
+          </div>
+        </div>
+
+        <!-- Top-Right Hover Readout -->
+        <div class="coord-pill mono" id="coord-pill">
+          <span class="coord-text" id="coord-text">Click blocks to mark placed &middot; Scroll to zoom</span>
+        </div>
+
+        <!-- Bottom-Left Legend -->
+        <div class="canvas-legend">
+          <span class="legend-item"><i class="swatch-dot dot-active"></i>Block</span>
+          <span class="legend-item"><i class="swatch-dot dot-placed"></i>Placed</span>
+          <span class="legend-item" id="legend-ghost"><i class="swatch-dot dot-ghost"></i>Ghost (Y&minus;1)</span>
+          <span class="legend-item"><i class="swatch-dot dot-center"></i>Center</span>
+        </div>
+
+        <!-- Bottom-Right 3D Elevation Mini-Map -->
+        <div class="elevation-card" id="elevation-card" title="Click to jump to a Y layer">
+          <div class="elevation-title">Side Profile</div>
+          <canvas id="elevation-canvas" width="96" height="96"></canvas>
+        </div>
+      </div>
+
+      <!-- Bottom Layer / Y-Level Slider Bar -->
+      <footer class="layer-bar" id="layer-bar">
+        <div class="layer-bar-left">
+          <span class="layer-label">Layer <span class="axis-tag axis-y">Y</span></span>
+          <span class="layer-readout mono" id="layer-readout">1 / 17</span>
+        </div>
+
+        <div class="layer-controls">
+          <button class="layer-step-btn" id="btn-layer-down" title="Previous Layer (Down Arrow)">&minus;</button>
+          <input type="range" id="slider-layer" class="range-input layer-slider" min="0" max="16" value="0" />
+          <button class="layer-step-btn" id="btn-layer-up" title="Next Layer (Up Arrow)">+</button>
+        </div>
+
+        <div class="layer-bar-right">
+          <span class="kbd-hint"><kbd>&uarr;</kbd> <kbd>&darr;</kbd> Step Layers</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="voxelEngine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
